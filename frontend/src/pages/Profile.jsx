@@ -4,7 +4,9 @@ import {
   Paper,
   Typography,
   TextField,
-  Button
+  Button,
+  Snackbar,
+  Alert
 } from "@mui/material";
 import API from "../services/api";
 
@@ -14,6 +16,12 @@ function Profile() {
     name: "",
     email: "",
     password: ""
+  });
+
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    severity: "success",
+    message: ""
   });
 
   useEffect(() => {
@@ -34,7 +42,11 @@ function Profile() {
 
     } catch (err) {
 
-      console.log(err);
+      setSnackbar({
+        open: true,
+        severity: "error",
+        message: "Failed to load profile"
+      });
 
     }
 
@@ -55,11 +67,20 @@ function Profile() {
 
       await API.put("/profile", formData);
 
-      alert("Profile Updated Successfully");
+      setSnackbar({
+        open: true,
+        severity: "success",
+        message: "Profile Updated Successfully"
+      });
 
     } catch (err) {
 
-      alert(err.response?.data?.message || "Update Failed");
+      setSnackbar({
+        open: true,
+        severity: "error",
+        message:
+          err.response?.data?.message || "Update Failed"
+      });
 
     }
 
@@ -67,61 +88,86 @@ function Profile() {
 
   return (
 
-    <Paper
-      sx={{
-        maxWidth: 500,
-        margin: "30px auto",
-        padding: 3
-      }}
-    >
+    <>
 
-      <Typography
-        variant="h5"
-        gutterBottom
+      <Paper
+        sx={{
+          maxWidth: 500,
+          margin: "30px auto",
+          padding: 3
+        }}
       >
-        My Profile
-      </Typography>
 
-      <TextField
-        fullWidth
-        margin="normal"
-        label="Name"
-        name="name"
-        value={formData.name}
-        onChange={handleChange}
-      />
-
-      <TextField
-        fullWidth
-        margin="normal"
-        label="Email"
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-      />
-
-      <TextField
-        fullWidth
-        margin="normal"
-        type="password"
-        label="New Password"
-        name="password"
-        value={formData.password}
-        onChange={handleChange}
-      />
-
-      <Box mt={2}>
-
-        <Button
-          variant="contained"
-          onClick={handleUpdate}
+        <Typography
+          variant="h5"
+          gutterBottom
         >
-          Update Profile
-        </Button>
+          My Profile
+        </Typography>
 
-      </Box>
+        <TextField
+          fullWidth
+          margin="normal"
+          label="Name"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+        />
 
-    </Paper>
+        <TextField
+          fullWidth
+          margin="normal"
+          label="Email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+        />
+
+        <TextField
+          fullWidth
+          margin="normal"
+          type="password"
+          label="New Password"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
+        />
+
+        <Box mt={2}>
+
+          <Button
+            variant="contained"
+            onClick={handleUpdate}
+          >
+            Update Profile
+          </Button>
+
+        </Box>
+
+      </Paper>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={() =>
+          setSnackbar({
+            ...snackbar,
+            open: false
+          })
+        }
+      >
+
+        <Alert
+          severity={snackbar.severity}
+          variant="filled"
+          sx={{ width: "100%" }}
+        >
+          {snackbar.message}
+        </Alert>
+
+      </Snackbar>
+
+    </>
 
   );
 

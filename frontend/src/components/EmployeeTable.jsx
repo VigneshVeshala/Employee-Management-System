@@ -10,7 +10,9 @@ import {
   Paper,
   TableContainer,
   Typography,
-  Box
+  Box,
+  Snackbar,
+  Alert
 } from "@mui/material";
 
 import API from "../services/api";
@@ -25,6 +27,12 @@ function EmployeeTable() {
 
   const [selectedEmployee, setSelectedEmployee] = useState(null);
 
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    severity: "success",
+    message: ""
+  });
+
   const fetchEmployees = async () => {
 
     try {
@@ -37,7 +45,11 @@ function EmployeeTable() {
 
     catch (err) {
 
-      console.log(err);
+      setSnackbar({
+        open: true,
+        severity: "error",
+        message: "Failed to fetch employees"
+      });
 
     }
 
@@ -75,13 +87,24 @@ function EmployeeTable() {
 
       await API.delete(`/employees/${id}`);
 
+      setSnackbar({
+        open: true,
+        severity: "success",
+        message: "Employee deleted successfully"
+      });
+
       fetchEmployees();
 
     }
 
     catch (err) {
 
-      console.log(err);
+      setSnackbar({
+        open: true,
+        severity: "error",
+        message:
+          err.response?.data?.message || "Delete Failed"
+      });
 
     }
 
@@ -161,7 +184,7 @@ function EmployeeTable() {
                   {emp.file ? (
 
                     <a
-                      href={`http://localhost:5000/uploads/${emp.file}`}
+                      href={`https://employee-management-backend-1694.onrender.com/uploads/${emp.file}`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -216,6 +239,27 @@ function EmployeeTable() {
         employee={selectedEmployee}
 
       />
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={() =>
+          setSnackbar({
+            ...snackbar,
+            open: false
+          })
+        }
+      >
+
+        <Alert
+          severity={snackbar.severity}
+          variant="filled"
+          sx={{ width: "100%" }}
+        >
+          {snackbar.message}
+        </Alert>
+
+      </Snackbar>
 
     </>
 
