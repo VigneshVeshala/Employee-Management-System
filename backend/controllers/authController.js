@@ -2,7 +2,6 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const generateToken = require("../utils/jwt");
 
-// ================= REGISTER =================
 
 const register = async (req, res) => {
 
@@ -66,7 +65,6 @@ const register = async (req, res) => {
 
 };
 
-// ================= LOGIN =================
 
 const login = async (req, res) => {
 
@@ -139,8 +137,6 @@ const login = async (req, res) => {
     }
 
 };
-
-// ================= FORGOT PASSWORD =================
 
 const forgotPassword = async (req, res) => {
 
