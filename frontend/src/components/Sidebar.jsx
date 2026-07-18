@@ -3,19 +3,35 @@ import {
   Drawer,
   List,
   ListItemButton,
+  ListItemIcon,
   ListItemText,
   Snackbar,
-  Alert
+  Alert,
+  IconButton,
+  Toolbar,
+  useMediaQuery
 } from "@mui/material";
-
+import {
+  Home,
+  Person,
+  Logout,
+  Menu
+} from "@mui/icons-material";
+import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "../redux/authSlice";
 
-function Sidebar() {
+const drawerWidth = 220;
 
+function Sidebar() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const [snackbar, setSnackbar] = useState({
     open: false,
@@ -23,12 +39,16 @@ function Sidebar() {
     message: ""
   });
 
-  const handleLogout = () => {
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
 
-    const confirmLogout = window.confirm("Are you sure you want to logout?");
+  const handleLogout = () => {
+    const confirmLogout = window.confirm(
+      "Are you sure you want to logout?"
+    );
 
     if (confirmLogout) {
-
       dispatch(logout());
 
       setSnackbar({
@@ -40,47 +60,94 @@ function Sidebar() {
       setTimeout(() => {
         navigate("/");
       }, 1000);
-
     }
-
   };
 
-  return (
-
-    <>
-
-      <Drawer
-        variant="permanent"
-        sx={{
-          width: 220,
-          "& .MuiDrawer-paper": {
-            width: 220,
-            top: 64
-          }
+  const drawer = (
+    <List>
+      <ListItemButton
+        onClick={() => {
+          navigate("/dashboard");
+          if (isMobile) setMobileOpen(false);
         }}
       >
+        <ListItemIcon>
+          <Home />
+        </ListItemIcon>
+        <ListItemText primary="Home" />
+      </ListItemButton>
 
-        <List>
+      <ListItemButton
+        onClick={() => {
+          navigate("/dashboard/profile");
+          if (isMobile) setMobileOpen(false);
+        }}
+      >
+        <ListItemIcon>
+          <Person />
+        </ListItemIcon>
+        <ListItemText primary="Profile" />
+      </ListItemButton>
 
-          <ListItemButton onClick={() => navigate("/dashboard")}>
-            <ListItemText primary="Home" />
-          </ListItemButton>
+      <ListItemButton onClick={handleLogout}>
+        <ListItemIcon>
+          <Logout />
+        </ListItemIcon>
+        <ListItemText primary="Logout" />
+      </ListItemButton>
+    </List>
+  );
 
-          <ListItemButton onClick={() => navigate("/dashboard/profile")}>
-            <ListItemText primary="Profile" />
-          </ListItemButton>
+  return (
+    <>
+      {isMobile && (
+        <Toolbar>
+          <IconButton onClick={handleDrawerToggle}>
+            <Menu />
+          </IconButton>
+        </Toolbar>
+      )}
 
-          <ListItemButton onClick={handleLogout}>
-            <ListItemText primary="Logout" />
-          </ListItemButton>
-
-        </List>
-
-      </Drawer>
+      {isMobile ? (
+        <Drawer
+          variant="temporary"
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          ModalProps={{
+            keepMounted: true
+          }}
+          sx={{
+            "& .MuiDrawer-paper": {
+              width: drawerWidth
+            }
+          }}
+        >
+          {drawer}
+        </Drawer>
+      ) : (
+        <Drawer
+          variant="permanent"
+          sx={{
+            width: drawerWidth,
+            flexShrink: 0,
+            "& .MuiDrawer-paper": {
+              width: drawerWidth,
+              top: 64,
+              boxSizing: "border-box"
+            }
+          }}
+        >
+          {drawer}
+        </Drawer>
+      )}
 
       <Snackbar
         open={snackbar.open}
         autoHideDuration={3000}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "center"
+        }}
         onClose={() =>
           setSnackbar({
             ...snackbar,
@@ -92,15 +159,18 @@ function Sidebar() {
           severity={snackbar.severity}
           variant="filled"
           sx={{ width: "100%" }}
+          onClose={() =>
+            setSnackbar({
+              ...snackbar,
+              open: false
+            })
+          }
         >
           {snackbar.message}
         </Alert>
       </Snackbar>
-
     </>
-
   );
-
 }
 
 export default Sidebar;

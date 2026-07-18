@@ -1,7 +1,5 @@
 import React from "react";
-
 import { Box } from "@mui/material";
-
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
@@ -11,30 +9,36 @@ import Home from "./Home";
 import Profile from "./Profile";
 
 function Dashboard() {
-
   return (
-
     <>
-
       <Navbar />
 
       <Box
-        display="flex"
+        sx={{
+          display: "flex",
+          minHeight: "100vh",
+          bgcolor: "#f5f5f5"
+        }}
       >
-
         <Sidebar />
 
         <Box
           component="main"
           sx={{
             flexGrow: 1,
-            p: 3,
-            ml: "220px"
+            p: {
+              xs: 2,
+              sm: 3
+            },
+            ml: {
+              xs: 0,
+              md: "220px"
+            },
+            mt: 8,
+            overflowX: "auto"
           }}
         >
-
           <Routes>
-
             <Route
               path="/"
               element={<Home />}
@@ -44,17 +48,11 @@ function Dashboard() {
               path="profile"
               element={<Profile />}
             />
-
           </Routes>
-
         </Box>
-
       </Box>
-
     </>
-
   );
-
 }
 
 export default Dashboard;

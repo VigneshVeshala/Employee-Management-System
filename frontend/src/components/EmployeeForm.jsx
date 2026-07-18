@@ -3,14 +3,22 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
+  DialogActions,
   TextField,
   Button,
-  DialogActions
+  Stack,
+  Typography,
+  Snackbar,
+  Alert
 } from "@mui/material";
 import API from "../services/api";
 
-function EmployeeForm({ open, handleClose, fetchEmployees, employee }) {
-
+function EmployeeForm({
+  open,
+  handleClose,
+  fetchEmployees,
+  employee
+}) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -20,6 +28,12 @@ function EmployeeForm({ open, handleClose, fetchEmployees, employee }) {
   });
 
   const [file, setFile] = useState(null);
+
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    severity: "success",
+    message: ""
+  });
 
   useEffect(() => {
     if (employee) {
@@ -49,121 +63,184 @@ function EmployeeForm({ open, handleClose, fetchEmployees, employee }) {
   };
 
   const handleSubmit = async () => {
-
     try {
-
       const data = new FormData();
 
-      data.append("name", formData.name);
-      data.append("email", formData.email);
-      data.append("phone", formData.phone);
-      data.append("department", formData.department);
-      data.append("salary", formData.salary);
+      Object.keys(formData).forEach((key) => {
+        data.append(key, formData[key]);
+      });
 
       if (file) {
         data.append("file", file);
       }
 
       if (employee) {
-
         await API.put(`/employees/${employee._id}`, data);
-
       } else {
-
         await API.post("/employees", data);
-
       }
 
+      setSnackbar({
+        open: true,
+        severity: "success",
+        message: employee
+          ? "Employee Updated Successfully"
+          : "Employee Added Successfully"
+      });
+
       fetchEmployees();
-      handleClose();
+
+      setTimeout(() => {
+        handleClose();
+      }, 800);
 
     } catch (err) {
-
-      alert(err.response?.data?.message || "Something went wrong");
-
+      setSnackbar({
+        open: true,
+        severity: "error",
+        message:
+          err.response?.data?.message ||
+          "Something went wrong"
+      });
     }
-
   };
 
   return (
+    <>
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="sm"
+        PaperProps={{
+          sx: {
+            borderRadius: 3,
+            p: 1
+          }
+        }}
+      >
+        <DialogTitle
+          sx={{
+            fontWeight: "bold",
+            textAlign: "center"
+          }}
+        >
+          {employee
+            ? "Update Employee"
+            : "Add Employee"}
+        </DialogTitle>
 
-    <Dialog open={open} onClose={handleClose} fullWidth>
+        <DialogContent>
+          <Stack spacing={2} mt={1}>
+            <TextField
+              label="Name"
+              name="name"
+              fullWidth
+              value={formData.name}
+              onChange={handleChange}
+            />
 
-      <DialogTitle>
+            <TextField
+              label="Email"
+              name="email"
+              fullWidth
+              value={formData.email}
+              onChange={handleChange}
+            />
 
-        {employee ? "Edit Employee" : "Add Employee"}
+            <TextField
+              label="Phone"
+              name="phone"
+              fullWidth
+              value={formData.phone}
+              onChange={handleChange}
+            />
 
-      </DialogTitle>
+            <TextField
+              label="Department"
+              name="department"
+              fullWidth
+              value={formData.department}
+              onChange={handleChange}
+            />
 
-      <DialogContent>
+            <TextField
+              label="Salary"
+              name="salary"
+              fullWidth
+              value={formData.salary}
+              onChange={handleChange}
+            />
 
-        <TextField
-          margin="dense"
-          label="Name"
-          name="name"
-          fullWidth
-          value={formData.name}
-          onChange={handleChange}
-        />
+            <Button
+              variant="outlined"
+              component="label"
+            >
+              Upload File
+              <input
+                hidden
+                type="file"
+                onChange={(e) =>
+                  setFile(e.target.files[0])
+                }
+              />
+            </Button>
 
-        <TextField
-          margin="dense"
-          label="Email"
-          name="email"
-          fullWidth
-          value={formData.email}
-          onChange={handleChange}
-        />
+            {file && (
+              <Typography
+                variant="body2"
+                color="primary"
+              >
+                {file.name}
+              </Typography>
+            )}
+          </Stack>
+        </DialogContent>
 
-        <TextField
-          margin="dense"
-          label="Phone"
-          name="phone"
-          fullWidth
-          value={formData.phone}
-          onChange={handleChange}
-        />
+        <DialogActions
+          sx={{
+            p: 2
+          }}
+        >
+          <Button
+            onClick={handleClose}
+            color="inherit"
+          >
+            Cancel
+          </Button>
 
-        <TextField
-          margin="dense"
-          label="Department"
-          name="department"
-          fullWidth
-          value={formData.department}
-          onChange={handleChange}
-        />
+          <Button
+            variant="contained"
+            onClick={handleSubmit}
+          >
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
 
-        <TextField
-          margin="dense"
-          label="Salary"
-          name="salary"
-          fullWidth
-          value={formData.salary}
-          onChange={handleChange}
-        />
-
-        <input
-          type="file"
-          onChange={(e) => setFile(e.target.files[0])}
-          style={{ marginTop: 15 }}
-        />
-
-      </DialogContent>
-
-      <DialogActions>
-
-        <Button onClick={handleClose}>Cancel</Button>
-
-        <Button variant="contained" onClick={handleSubmit}>
-          Save
-        </Button>
-
-      </DialogActions>
-
-    </Dialog>
-
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "center"
+        }}
+        onClose={() =>
+          setSnackbar({
+            ...snackbar,
+            open: false
+          })
+        }
+      >
+        <Alert
+          severity={snackbar.severity}
+          variant="filled"
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
+    </>
   );
-
 }
 
 export default EmployeeForm;
