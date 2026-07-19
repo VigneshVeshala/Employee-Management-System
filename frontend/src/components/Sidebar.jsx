@@ -7,15 +7,12 @@ import {
   ListItemText,
   Snackbar,
   Alert,
-  IconButton,
-  Toolbar,
   useMediaQuery
 } from "@mui/material";
 import {
   Home,
   Person,
   Logout,
-  Menu
 } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
@@ -24,24 +21,18 @@ import { logout } from "../redux/authSlice";
 
 const drawerWidth = 220;
 
-function Sidebar() {
+function Sidebar({ mobileOpen, setMobileOpen }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   const [snackbar, setSnackbar] = useState({
     open: false,
     severity: "success",
     message: ""
   });
-
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
 
   const handleLogout = () => {
     const confirmLogout = window.confirm(
@@ -100,34 +91,21 @@ function Sidebar() {
 
   return (
     <>
-      {isMobile && (
-        <Toolbar
-sx={{
-    justifyContent:"flex-start"
-}}
->
-          <IconButton
-color="inherit"
-edge="start"
- onClick={handleDrawerToggle}>
-            <Menu />
-          </IconButton>
-        </Toolbar>
-      )}
 
       {isMobile ? (
         <Drawer
           variant="temporary"
           open={mobileOpen}
-          onClose={handleDrawerToggle}
+          onClose={() => setMobileOpen(false)}
           ModalProps={{
             keepMounted: true
           }}
-          sx={{
-            "& .MuiDrawer-paper": {
-              width: drawerWidth
-            }
-          }}
+         sx={{
+  "& .MuiDrawer-paper": {
+    width: drawerWidth,
+    boxSizing: "border-box"
+  }
+}}
         >
           {drawer}
         </Drawer>

@@ -9,17 +9,24 @@ import {
   Menu,
   MenuItem,
   Divider,
-  ListItemIcon
+  ListItemIcon,
+  IconButton,
+  useMediaQuery
 } from "@mui/material";
 
 import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LogoutIcon from "@mui/icons-material/Logout";
+import MenuIcon from "@mui/icons-material/Menu";
+import { useTheme } from "@mui/material/styles";
 
 import { useNavigate } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ mobileOpen, setMobileOpen }) {
   const navigate = useNavigate();
+
+  const theme = useTheme();
+const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -65,6 +72,16 @@ function Navbar() {
           }
         }}
       >
+        {isMobile && (
+  <IconButton
+    color="inherit"
+    edge="start"
+    onClick={() => setMobileOpen(!mobileOpen)}
+    sx={{ mr: 1 }}
+  >
+    <MenuIcon />
+  </IconButton>
+)}
         <BusinessCenterIcon
           sx={{
             mr: 1,
