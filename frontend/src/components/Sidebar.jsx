@@ -103,7 +103,15 @@ function Sidebar({ mobileOpen, setMobileOpen }) {
          sx={{
   "& .MuiDrawer-paper": {
     width: drawerWidth,
-    boxSizing: "border-box"
+    boxSizing: "border-box",
+    top: {
+      xs: 56,
+      sm: 64
+    },
+    height: {
+      xs: "calc(100% - 56px)",
+      sm: "calc(100% - 64px)"
+    }
   }
 }}
         >
