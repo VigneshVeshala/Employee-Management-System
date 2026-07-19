@@ -61,8 +61,22 @@ function EmployeeForm({
       [e.target.name]: e.target.value
     });
   };
-
+ 
   const handleSubmit = async () => {
+     if (
+  !formData.name ||
+  !formData.email ||
+  !formData.phone ||
+  !formData.department ||
+  !formData.salary
+) {
+  setSnackbar({
+    open: true,
+    severity: "error",
+    message: "Please fill all fields"
+  });
+  return;
+}
     try {
       const data = new FormData();
 
@@ -108,6 +122,7 @@ function EmployeeForm({
   return (
     <>
       <Dialog
+  fullScreen={window.innerWidth < 600}
         open={open}
         onClose={handleClose}
         fullWidth
@@ -120,11 +135,16 @@ function EmployeeForm({
         }}
       >
         <DialogTitle
-          sx={{
-            fontWeight: "bold",
-            textAlign: "center"
-          }}
-        >
+  sx={{
+    fontWeight: "bold",
+    textAlign: "center",
+    fontSize: {
+      xs: "1.2rem",
+      sm: "1.5rem"
+    }
+  }}
+>
+        
           {employee
             ? "Update Employee"
             : "Add Employee"}
@@ -173,9 +193,10 @@ function EmployeeForm({
             />
 
             <Button
-              variant="outlined"
-              component="label"
-            >
+variant="outlined"
+component="label"
+fullWidth
+>
               Upload File
               <input
                 hidden
@@ -198,20 +219,27 @@ function EmployeeForm({
         </DialogContent>
 
         <DialogActions
-          sx={{
-            p: 2
-          }}
-        >
+sx={{
+p:2,
+flexDirection:{
+xs:"column",
+sm:"row"
+},
+gap:1
+}}
+>
           <Button
-            onClick={handleClose}
+fullWidth
+onClick={handleClose}
             color="inherit"
           >
             Cancel
           </Button>
 
-          <Button
-            variant="contained"
-            onClick={handleSubmit}
+         <Button
+fullWidth
+variant="contained"
+onClick={handleSubmit}
           >
             Save
           </Button>

@@ -40,9 +40,7 @@ function Navbar() {
 
   const handleLogout = () => {
     handleMenuClose();
-
     localStorage.removeItem("token");
-
     navigate("/");
   };
 
@@ -55,15 +53,40 @@ function Navbar() {
         zIndex: (theme) => theme.zIndex.drawer + 1
       }}
     >
-      <Toolbar>
-
-        <BusinessCenterIcon sx={{ mr: 1.5, fontSize: 30 }} />
+      <Toolbar
+        sx={{
+          minHeight: {
+            xs: 56,
+            sm: 64
+          },
+          px: {
+            xs: 1,
+            sm: 2
+          }
+        }}
+      >
+        <BusinessCenterIcon
+          sx={{
+            mr: 1,
+            fontSize: {
+              xs: 24,
+              sm: 30
+            }
+          }}
+        />
 
         <Typography
-          variant="h5"
           sx={{
             flexGrow: 1,
-            fontWeight: "bold"
+            fontWeight: "bold",
+            fontSize: {
+              xs: "1rem",
+              sm: "1.25rem",
+              md: "1.6rem"
+            },
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis"
           }}
         >
           Employee Management System
@@ -72,11 +95,19 @@ function Navbar() {
         <Box
           display="flex"
           alignItems="center"
-          gap={2}
+          gap={{
+            xs: 1,
+            sm: 2
+          }}
         >
           <Chip
             label="Administrator"
+            size="small"
             sx={{
+              display: {
+                xs: "none",
+                sm: "flex"
+              },
               bgcolor: "rgba(255,255,255,.2)",
               color: "#fff",
               fontWeight: 600
@@ -89,7 +120,15 @@ function Navbar() {
               bgcolor: "#fff",
               color: "#1565c0",
               cursor: "pointer",
-              fontWeight: "bold"
+              fontWeight: "bold",
+              width: {
+                xs: 34,
+                sm: 40
+              },
+              height: {
+                xs: 34,
+                sm: 40
+              }
             }}
           >
             A
@@ -112,7 +151,6 @@ function Navbar() {
               <ListItemIcon>
                 <AccountCircleIcon fontSize="small" />
               </ListItemIcon>
-
               My Profile
             </MenuItem>
 
@@ -122,13 +160,10 @@ function Navbar() {
               <ListItemIcon>
                 <LogoutIcon fontSize="small" />
               </ListItemIcon>
-
               Logout
             </MenuItem>
           </Menu>
-
         </Box>
-
       </Toolbar>
     </AppBar>
   );

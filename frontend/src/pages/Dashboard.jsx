@@ -34,7 +34,10 @@ function Dashboard() {
               xs: 0,
               md: "220px"
             },
-            mt: 8,
+            mt:{
+    xs:7,
+    sm:8
+},
             overflowX: "auto"
           }}
         >

@@ -101,8 +101,15 @@ function Sidebar() {
   return (
     <>
       {isMobile && (
-        <Toolbar>
-          <IconButton onClick={handleDrawerToggle}>
+        <Toolbar
+sx={{
+    justifyContent:"flex-start"
+}}
+>
+          <IconButton
+color="inherit"
+edge="start"
+ onClick={handleDrawerToggle}>
             <Menu />
           </IconButton>
         </Toolbar>

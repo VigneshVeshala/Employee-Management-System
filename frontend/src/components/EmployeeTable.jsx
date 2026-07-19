@@ -26,6 +26,8 @@ import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
+import { useTheme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 
 import API from "../services/api";
 import EmployeeForm from "./EmployeeForm";
@@ -42,6 +44,8 @@ function EmployeeTable() {
     severity: "success",
     message: ""
   });
+  const theme = useTheme();
+const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const fetchEmployees = async () => {
     try {
@@ -135,9 +139,15 @@ function EmployeeTable() {
     <>
       <Box sx={{ mb: 3 }}>
         <Typography
-          variant="h4"
-          fontWeight="bold"
-        >
+  fontWeight="bold"
+  sx={{
+    fontSize: {
+      xs: "1.8rem",
+      sm: "2.2rem",
+      md: "2.5rem"
+    }
+  }}
+>
           Employee Dashboard
         </Typography>
 
@@ -148,9 +158,24 @@ function EmployeeTable() {
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12} md={4}>
-  <Card elevation={4}>
+  <Card
+  elevation={4}
+  sx={{
+    borderRadius: 3,
+    height: "100%",
+    transition: "0.3s",
+    "&:hover": {
+      transform: "translateY(-2px)"
+    }
+  }}
+>
     <CardContent>
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack
+  direction="row"
+  spacing={2}
+  alignItems="center"
+  flexWrap="wrap"
+>
         <GroupIcon color="primary" fontSize="large" />
         <Box>
           <Typography color="text.secondary">
@@ -166,9 +191,24 @@ function EmployeeTable() {
 </Grid>
 
 <Grid item xs={12} md={4}>
-  <Card elevation={4}>
+ <Card
+  elevation={4}
+  sx={{
+    borderRadius: 3,
+    height: "100%",
+    transition: "0.3s",
+    "&:hover": {
+      transform: "translateY(-2px)"
+    }
+  }}
+>
     <CardContent>
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack
+  direction="row"
+  spacing={2}
+  alignItems="center"
+  flexWrap="wrap"
+>
         <ApartmentIcon color="success" fontSize="large" />
         <Box>
           <Typography color="text.secondary">
@@ -184,9 +224,24 @@ function EmployeeTable() {
 </Grid>
 
 <Grid item xs={12} md={4}>
-  <Card elevation={4}>
+ <Card
+  elevation={4}
+  sx={{
+    borderRadius: 3,
+    height: "100%",
+    transition: "0.3s",
+    "&:hover": {
+      transform: "translateY(-2px)"
+    }
+  }}
+>
     <CardContent>
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack
+  direction="row"
+  spacing={2}
+  alignItems="center"
+  flexWrap="wrap"
+>
         <CurrencyRupeeIcon color="warning" fontSize="large" />
         <Box>
           <Typography color="text.secondary">
@@ -203,108 +258,225 @@ function EmployeeTable() {
 </Grid>
 
 <Paper elevation={4} sx={{ p: 3, borderRadius: 3 }}>
-  <Box
-    display="flex"
-    justifyContent="space-between"
-    alignItems="center"
-    flexWrap="wrap"
-    gap={2}
-    mb={3}
-  >
+ <Box
+  display="flex"
+  flexDirection={{
+    xs: "column",
+    sm: "row"
+  }}
+  justifyContent="space-between"
+  alignItems={{
+    xs: "stretch",
+    sm: "center"
+  }}
+  gap={2}
+  mb={3}
+>
     <Typography variant="h5" fontWeight="bold">
       Employee List
     </Typography>
 
-    <Stack direction="row" spacing={2}>
+    <Stack
+  direction={{
+    xs: "column",
+    sm: "row"
+  }}
+  spacing={2}
+  width={{
+    xs: "100%",
+    sm: "auto"
+  }}
+>
       <Chip
         label={`${totalEmployees} Employees`}
         color="primary"
       />
 
       <Button
-        variant="contained"
-        startIcon={<AddIcon />}
-        onClick={handleAdd}
-      >
+  variant="contained"
+  startIcon={<AddIcon />}
+  onClick={handleAdd}
+  fullWidth
+  sx={{
+    width: {
+      xs: "100%",
+      sm: "auto"
+    }
+  }}
+>
         Add Employee
       </Button>
     </Stack>
   </Box>
 
-  <TableContainer>
+  <TableContainer
+  sx={{
+    overflowX: "auto",
+    "&::-webkit-scrollbar": {
+      height: 6
+    }
+  }}
+>
     <Table>
       <TableHead>
         <TableRow sx={{ bgcolor: "#f5f5f5" }}>
-          <TableCell><b>Name</b></TableCell>
-          <TableCell><b>Email</b></TableCell>
-          <TableCell><b>Phone</b></TableCell>
-          <TableCell><b>Department</b></TableCell>
-          <TableCell><b>Salary</b></TableCell>
-          <TableCell><b>File</b></TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  Name
+</TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  Email
+</TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  Phone
+</TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  Department
+</TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  Salary
+</TableCell>
+          <TableCell
+  sx={{
+    fontWeight: "bold",
+    whiteSpace: "nowrap",
+    px: isMobile ? 1 : 2
+  }}
+>
+  File
+</TableCell>
           <TableCell align="center"><b>Actions</b></TableCell>
         </TableRow>
       </TableHead>
 
       <TableBody>
-        {employees.map((emp) => (
-          <TableRow hover key={emp._id}>
-            <TableCell>{emp.name}</TableCell>
+  {employees.map((emp) => (
+    <TableRow hover key={emp._id}>
+      <TableCell
+        sx={{
+          whiteSpace: "nowrap",
+          px: isMobile ? 1 : 2
+        }}
+      >
+        {emp.name}
+      </TableCell>
 
-            <TableCell>{emp.email}</TableCell>
+      <TableCell
+        sx={{
+          whiteSpace: "nowrap",
+          px: isMobile ? 1 : 2
+        }}
+      >
+        {emp.email}
+      </TableCell>
 
-            <TableCell>{emp.phone}</TableCell>
+      <TableCell
+        sx={{
+          whiteSpace: "nowrap",
+          px: isMobile ? 1 : 2
+        }}
+      >
+        {emp.phone}
+      </TableCell>
 
-            <TableCell>
-              <Chip
-                label={emp.department}
-                color="success"
-                size="small"
-              />
-            </TableCell>
+      <TableCell
+        sx={{
+          px: isMobile ? 1 : 2
+        }}
+      >
+        <Chip
+          label={emp.department}
+          color="success"
+          size="small"
+        />
+      </TableCell>
 
-            <TableCell>
-              ₹ {Number(emp.salary).toLocaleString()}
-            </TableCell>
+      <TableCell
+        sx={{
+          whiteSpace: "nowrap",
+          px: isMobile ? 1 : 2
+        }}
+      >
+        ₹ {Number(emp.salary).toLocaleString()}
+      </TableCell>
 
             <TableCell>
               {emp.file ? (
-                <Button
-                  size="small"
-                  variant="outlined"
-                  href={`https://employee-management-backend-1694.onrender.com/uploads/${emp.file}`}
-                  target="_blank"
-                >
-                  View
-                </Button>
+             <Button
+  size={isMobile ? "small" : "medium"}
+  variant="outlined"
+  fullWidth={isMobile}
+  href={`https://employee-management-backend-1694.onrender.com/uploads/${emp.file}`}
+  target="_blank"
+>
+  View
+</Button>
               ) : (
                 "No File"
               )}
             </TableCell>
 
-            <TableCell>
-              <Stack
-                direction="row"
-                spacing={1}
-                justifyContent="center"
-              >
-                <Button
-                  variant="outlined"
-                  startIcon={<EditIcon />}
-                  onClick={() => handleEdit(emp)}
-                >
-                  Edit
-                </Button>
+            <TableCell
+  sx={{
+    px: isMobile ? 1 : 2
+  }}
+>
+  <Stack
+    direction={isMobile ? "column" : "row"}
+    spacing={1}
+    justifyContent="center"
+  >
+    <Button
+      size={isMobile ? "small" : "medium"}
+      fullWidth={isMobile}
+      startIcon={<EditIcon />}
+      variant="contained"
+      onClick={() => handleEdit(emp)}
+    >
+      Edit
+    </Button>
 
-                <Button
-                  variant="contained"
-                  color="error"
-                  startIcon={<DeleteIcon />}
-                  onClick={() => handleDelete(emp._id)}
-                >
-                  Delete
-                </Button>
-              </Stack>
-            </TableCell>
+    <Button
+      size={isMobile ? "small" : "medium"}
+      fullWidth={isMobile}
+      startIcon={<DeleteIcon />}
+      variant="contained"
+      color="error"
+      onClick={() => handleDelete(emp._id)}
+    >
+      Delete
+    </Button>
+  </Stack>
+</TableCell>
           </TableRow>
         ))}
       </TableBody>
